@@ -1,0 +1,323 @@
+/* ==========================================================================
+   SERVICE — stacked card scroll effect with alternating image / text
+   --------------------------------------------------------------------------
+   The core trick for the "layer upon layer" scroll:
+   1. The stack wrapper is extra tall: N cards × 100svh.
+   2. Every card is position: sticky; top: 0; height: 100svh.
+      So each card pins to the top of the viewport while you keep scrolling.
+   3. The next card slides over the pinned one → they pile up.
+   4. Inside each card, the image and text flip sides (left / right / left /
+      right) so scrolling through the pile feels like a zigzag story.
+
+   Responsive notes:
+   - 100svh (small viewport height) so mobile browser bars never hide the
+     bottom of a card.
+   - On phones the image sits above the text in a single column.
+   ========================================================================== */
+
+.service {
+  background-color: var(--color-bg);
+  padding: 5.5rem 0 0;
+}
+
+/* Small uppercase label */
+.service__label {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-wine-soft);
+  color: var(--color-wine);
+  font-family: var(--font-nav);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.3rem;
+}
+
+.service__title {
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  line-height: 1.2;
+  margin-bottom: 3rem;
+  max-width: 24ch;
+}
+
+.service__title span {
+  color: var(--color-wine);
+  font-style: italic;
+}
+
+/* ---- THE STACK: tall wrapper that gives scroll room ---- */
+.service__stack {
+  height: calc(4 * 100vh);
+  height: calc(4 * 100svh);
+}
+
+/* ---- EACH LAYER: sticky card that piles onto the one before it ---- */
+.service__card {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 5vw, 4rem) clamp(1.5rem, 7vw, 7rem);
+  overflow: hidden;
+}
+
+/* Depth: the cards behind start smaller and shrink as they go back,
+   so the pile reads as true layers. */
+.service__card {
+  transform: scale(0.86);
+  transform-origin: center top;
+}
+
+.service__card:nth-child(1) {
+  transform: scale(0.62);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+}
+
+.service__card:nth-child(2) {
+  transform: scale(0.76);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+}
+
+.service__card:nth-child(3) {
+  transform: scale(0.9);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+}
+
+/* The final card lands flat and full — the wine "hero" layer */
+.service__card:nth-child(4) {
+  transform: scale(1);
+  background: linear-gradient(
+    160deg,
+    var(--color-wine),
+    var(--color-wine-dark)
+  );
+  color: #ffffff;
+}
+
+/* ---- Alternating zigzag: image left on odd cards, right on even ---- */
+.service__card:nth-child(even) .service__card-media {
+  order: 2;
+}
+
+.service__card:nth-child(even) .service__card-body {
+  order: 1;
+  text-align: right;
+}
+
+.service__card:nth-child(even) .service__card-icon {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+/* ---- Image side ---- */
+.service__card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    var(--color-wine-soft),
+    rgba(122, 46, 57, 0.22)
+  );
+  border: 2px dashed var(--color-wine);
+  display: grid;
+  place-items: center;
+}
+
+/* Media sits inset inside the card, never touching the edges */
+.service__card-media {
+  max-width: 420px;
+}
+
+/* Ghost number floats behind the image on each card */
+.service__card-media::before {
+  content: "";
+  position: absolute;
+  right: -14%;
+  bottom: -18%;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.service__card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service__card-media-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: var(--color-wine);
+  font-family: var(--font-nav);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Text side ---- */
+.service__card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.service__card-tag {
+  font-family: var(--font-nav);
+  font-size: clamp(0.72rem, 2vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: clamp(1rem, 3vw, 1.5rem);
+}
+
+.service__card-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 6vw, 52px);
+  height: clamp(44px, 6vw, 52px);
+  margin-bottom: clamp(1rem, 3vw, 1.4rem);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.service__card-title {
+  font-size: clamp(1.5rem, 4vw, 3.1rem);
+  font-weight: 700;
+  max-width: 16ch;
+  margin-bottom: clamp(0.7rem, 2.5vw, 1rem);
+}
+
+.service__card-text {
+  font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+  line-height: 1.7;
+  max-width: 42ch;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   --------------------------------------------------------------------------
+   Tablet  : two columns kept, content compact.
+   Mobile  : single column — image on top, text below, cards full-bleed so
+             everything fits one phone screen.
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .service__stack {
+    height: calc(4 * 100vh);
+    height: calc(4 * 100svh);
+  }
+
+  .service__title {
+    margin-bottom: 2.5rem;
+  }
+
+  .service__card {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Single column on phones: image above, text below */
+  .service__card,
+  .service__card:nth-child(even) {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  /* No depth-scale on phones: every card is full-bleed */
+  .service__card,
+  .service__card:nth-child(1),
+  .service__card:nth-child(2),
+  .service__card:nth-child(3),
+  .service__card:nth-child(4) {
+    transform: none;
+  }
+
+  /* Image becomes a compact banner on top of the text */
+  .service__card-media {
+    max-width: 240px;
+    margin-inline: auto;
+    aspect-ratio: 1;
+    border-radius: 18px;
+  }
+
+  .service__card-body {
+    align-items: center;
+  }
+
+  .service__card:nth-child(even) .service__card-body {
+    order: 0;
+    text-align: center;
+  }
+
+  .service__card:nth-child(even) .service__card-media {
+    order: -1;
+  }
+
+  .service__card:nth-child(even) .service__card-icon {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .service__card-title {
+    font-size: clamp(1.35rem, 5.5vw, 1.8rem);
+    max-width: 18ch;
+  }
+
+  .service__card-text {
+    font-size: clamp(0.92rem, 3.4vw, 1rem);
+    max-width: 34ch;
+  }
+
+  .service__card-tag {
+    margin-bottom: 0.8rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .service__card-media {
+    max-width: 190px;
+  }
+
+  .service__card-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service__card {
+    transform: none !important;
+  }
+}

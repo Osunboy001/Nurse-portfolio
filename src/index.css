@@ -1,0 +1,151 @@
+/* ==========================================================================
+   GLOBAL STYLES & DESIGN TOKENS
+   --------------------------------------------------------------------------
+   Main color  : soft normal white  (not a harsh bright white)
+   Brand color : wine  (professional accent used for buttons, links, icons)
+   Fonts       : Playfair Display (headings/logo),
+                 Poppins (body),
+                 Montserrat (navigation/labels),
+                 Great Vibes (small decorative accents)
+   ========================================================================== */
+
+/* Light theme (default) — the canvas is a calm, natural white */
+:root {
+  --color-bg: #faf9f7; /* soft warm white background */
+  --color-surface: #ffffff; /* cards and elevated surfaces */
+  --color-text: #2b2b2b; /* main text — dark charcoal */
+  --color-text-muted: #6f6f6f; /* secondary text */
+  --color-wine: #7a2e39; /* professional wine */
+  --color-wine-dark: #5c1f27; /* wine on hover / press */
+  --color-wine-soft: rgba(122, 46, 57, 0.1); /* faint wine tint */
+  --color-border: rgba(0, 0, 0, 0.08); /* hairline borders */
+  --shadow: 0 12px 32px rgba(122, 46, 57, 0.1); /* soft brand shadow */
+
+  /* Typography scale */
+  --font-logo: "Playfair Display", serif;
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Poppins", sans-serif;
+  --font-nav: "Montserrat", sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+/* Dark theme — swapped via the [data-theme] attribute on <html> */
+[data-theme="dark"] {
+  --color-bg: #16161a; /* deep neutral background */
+  --color-surface: #1f1f24; /* elevated surfaces */
+  --color-text: #ececec; /* main text — soft white */
+  --color-text-muted: #a3a3ab; /* secondary text */
+  --color-wine: #a24551; /* slightly brighter wine for dark mode */
+  --color-wine-dark: #c05b68;
+  --color-wine-soft: rgba(162, 69, 81, 0.16);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Base reset — normalize box sizing and spacing */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* smooth scrolling for anchor links */
+}
+
+/* Clip horizontal overflow site-wide (decorative rings, orbits, badges).
+   overflow-x: clip is used instead of hidden because clip does NOT create a
+   scroll container — so the sticky Service cards keep working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Section titles share the same elegant serif style */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-wine);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+button {
+  font-family: var(--font-nav);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Reusable layout wrapper keeps content centered with breathing room */
+.container {
+  width: min(1140px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   BUTTONS
+   --------------------------------------------------------------------------
+   .btn            — base pill button
+   .btn--wine      — filled professional wine button (primary action)
+   .btn--outline   — subtle outlined button (secondary action)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn--wine {
+  background-color: var(--color-wine);
+  color: #ffffff;
+  box-shadow: 0 8px 20px var(--color-wine-soft);
+}
+
+.btn--wine:hover {
+  background-color: var(--color-wine-dark);
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  border: 2px solid var(--color-wine);
+  color: var(--color-wine);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-wine);
+  color: #ffffff;
+  transform: translateY(-2px);
+}

@@ -1,0 +1,621 @@
+/* ==========================================================================
+   HERO
+   --------------------------------------------------------------------------
+   LEFT  : big bold text, quote lines, creative line, buttons, 6 overlapping
+           credential circles (review-avatar stack)
+   RIGHT : wine circular emblem + nurse photo + solar-system orbit of
+           medical icons + animated stethoscope
+   BOTTOM: 4 feature cards (image + bold text)
+   ========================================================================== */
+
+.hero {
+  padding: 4rem 0 5rem;
+  background-color: var(--color-bg);
+  /* Clips the decorative orbit/pulse rings so they never cause
+     horizontal scrolling on small phones */
+  overflow: hidden;
+}
+
+/* Top two-column layout: copy | visual */
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+/* =========================== LEFT column =========================== */
+
+/* Availability badge */
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--color-wine-soft);
+  color: var(--color-wine);
+  font-family: var(--font-nav);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Pulsing green "available" dot */
+.hero__badge-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #2e9e5b;
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 158, 91, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(46, 158, 91, 0);
+  }
+}
+
+/* Big bold headline */
+.hero__title {
+  margin: 1.5rem 0 1.1rem;
+  font-size: clamp(2.7rem, 5.5vw, 4.3rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+/* Wine accent on the second part of the headline */
+.hero__title-accent {
+  color: var(--color-wine);
+  position: relative;
+}
+
+/* Subtle hand-drawn underline beneath the accent */
+.hero__title-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 8px;
+  border-radius: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C30 2 60 7 118 3' stroke='%237a2e39' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+  opacity: 0.35;
+}
+
+/* Bold, clearly readable quote lines */
+.hero__quote {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--color-text);
+  margin-bottom: 0.6rem;
+}
+
+/* Creative flourish line in a script font + wine color */
+.hero__script {
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  color: var(--color-wine);
+  margin-bottom: 2.2rem;
+  line-height: 1.2;
+}
+
+/* Buttons — side by side */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+/* ---- 6 overlapping credential circles (review-style stack) ---- */
+.hero__credentials-title {
+  font-family: var(--font-nav);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.hero__credentials-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-left: 18px; /* keeps the first circle from being clipped by overlap */
+}
+
+.hero__credential {
+  position: relative;
+  display: block;
+  transition: z-index 0s;
+}
+
+/* Overlap each circle onto the previous one — like stacked avatars */
+.hero__credential + .hero__credential {
+  margin-left: -16px;
+}
+
+.hero__credential-circle {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  /* Border matches the section background so circles visually "interlock" */
+  border: 3px solid var(--color-bg);
+  background-color: var(--color-surface);
+  overflow: hidden;
+  color: var(--color-wine);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero__credential-circle:hover {
+  transform: translateY(-5px) scale(1.06);
+  border-color: var(--color-wine);
+  box-shadow: var(--shadow);
+}
+
+.hero__credential-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* "+" placeholder icon */
+.hero__credential-add {
+  display: grid;
+  place-items: center;
+}
+
+/* ========================== RIGHT column ========================== */
+
+.hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 520px;
+}
+
+/* Expanding heartbeat pulse rings */
+.hero__pulse {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 2px solid var(--color-wine-soft);
+  animation: pulse-ring 3s ease-out infinite;
+}
+
+.hero__pulse:nth-of-type(2) {
+  animation-delay: 1.5s;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* Animated stethoscope floating on the left */
+.hero__stethoscope {
+  position: absolute;
+  top: 3%;
+  left: -2%;
+  width: 92px;
+  color: var(--color-wine);
+  transform-origin: 50% 6%;
+  animation: sway 3.5s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* Soft wine glow behind the emblem */
+.hero__visual-glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-wine-soft), transparent 65%);
+}
+
+/* ---- Wine circular emblem ---- */
+.hero__emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 400px;
+  height: 400px;
+  z-index: 2;
+}
+
+/* Slowly rotating dashed ring around the emblem */
+.hero__emblem-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed var(--color-wine-soft);
+  animation: spin 30s linear infinite;
+}
+
+/* Core: wine circle filled by the nurse photo — big and prominent */
+.hero__emblem-core {
+  position: relative;
+  width: 84%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid var(--color-surface);
+  background: linear-gradient(160deg, var(--color-wine), var(--color-wine-dark));
+  box-shadow: 0 30px 60px rgba(92, 31, 39, 0.35);
+}
+
+.hero__emblem-core img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholder shown until a photo is added */
+.hero__emblem-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-nav);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Floating credential chips ---- */
+.hero__chip {
+  position: absolute;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  font-family: var(--font-nav);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  animation: float 4s ease-in-out infinite;
+}
+
+.hero__chip::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--color-wine);
+  vertical-align: middle;
+}
+
+.hero__chip[data-index="0"] {
+  top: 6%;
+  left: 0;
+}
+
+.hero__chip[data-index="1"] {
+  bottom: 10%;
+  right: 0;
+  animation-delay: 1.2s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ---- Orbit ring + solar-system of medical icons ---- */
+.hero__orbit-ring {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 1px dashed var(--color-wine-soft);
+  animation: spin 30s linear infinite;
+  z-index: 1;
+}
+
+/* Centered container that holds all the orbiting rings */
+.hero__orbit-system {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 500px;
+  height: 500px;
+  z-index: 4;
+}
+
+/* Each ring spins around the emblem at its own pace */
+.hero__orbit-orbit {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  animation: spin var(--orbit-duration, 18s) linear infinite;
+}
+
+/* Outer ring fills the system; the inner ring is smaller */
+.hero__orbit-orbit--outer {
+  width: 500px;
+  height: 500px;
+  --orbit-radius: 250px;
+}
+
+.hero__orbit-orbit--inner {
+  width: 440px;
+  height: 440px;
+  --orbit-radius: 220px;
+  /* Inner ring spins in the opposite direction for contrast */
+  animation-direction: reverse;
+}
+
+/* Planet wrappers sit at the center and get pushed out to the ring edge */
+.hero__orbit-planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.hero__orbit-planet--a {
+  transform: rotate(0deg) translateX(var(--orbit-radius));
+}
+
+.hero__orbit-planet--b {
+  transform: rotate(180deg) translateX(var(--orbit-radius));
+}
+
+/* The icon bubble — counter-rotates so icons stay upright while orbiting */
+.hero__orbit-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-wine);
+  color: var(--color-wine);
+  box-shadow: var(--shadow);
+  /* Counter-spin matches the ring speed so the icon stays level */
+  animation: spin-reverse var(--orbit-duration, 18s) linear infinite;
+}
+
+/* Inner-ring icons spin forward to counter its reverse rotation */
+.hero__orbit-orbit--inner .hero__orbit-icon {
+  animation: spin var(--orbit-duration, 13s) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ================== BOTTOM: 4 feature cards ================== */
+
+.hero__cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 4.5rem;
+}
+
+.hero__card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.hero__card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-wine);
+}
+
+/* Image slot at the top of each card */
+.hero__card-media {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.1rem;
+  border-radius: 50%;
+  background-color: var(--color-wine-soft);
+  border: 2px dashed var(--color-wine);
+  overflow: hidden;
+  color: var(--color-wine);
+}
+
+.hero__card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__card-add {
+  display: grid;
+  place-items: center;
+}
+
+/* Bold card titles — clearly readable */
+.hero__card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-wine);
+  margin-bottom: 0.55rem;
+}
+
+.hero__card-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   --------------------------------------------------------------------------
+   Desktop : two columns + 4 cards in a row
+   Tablet  : stack columns, cards go 2-up
+   Mobile  : single column, cards stacked
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero {
+    padding-top: 3rem;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero__content {
+    text-align: center;
+  }
+
+  .hero__actions,
+  .hero__credentials-row {
+    justify-content: center;
+  }
+
+  .hero__visual {
+    min-height: 480px;
+  }
+
+  .hero__emblem {
+    width: 340px;
+    height: 340px;
+  }
+
+  .hero__orbit-ring,
+  .hero__orbit-system,
+  .hero__orbit-orbit--outer {
+    width: 440px;
+    height: 440px;
+    --orbit-radius: 220px;
+  }
+
+  .hero__orbit-orbit--inner {
+    width: 380px;
+    height: 380px;
+    --orbit-radius: 190px;
+  }
+
+  .hero__cards {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__visual {
+    min-height: 400px;
+  }
+
+  .hero__emblem {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero__orbit-ring,
+  .hero__orbit-system,
+  .hero__orbit-orbit--outer {
+    width: 320px;
+    height: 320px;
+    --orbit-radius: 160px;
+  }
+
+  .hero__orbit-orbit--inner {
+    width: 280px;
+    height: 280px;
+    --orbit-radius: 140px;
+  }
+
+  .hero__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__stethoscope {
+    left: 0;
+    width: 70px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero__visual {
+    min-height: 360px;
+  }
+
+  .hero__emblem {
+    width: 250px;
+    height: 250px;
+  }
+
+  .hero__orbit-ring,
+  .hero__orbit-system,
+  .hero__orbit-orbit--outer {
+    width: 290px;
+    height: 290px;
+    --orbit-radius: 145px;
+  }
+
+  .hero__orbit-orbit--inner {
+    width: 250px;
+    height: 250px;
+    --orbit-radius: 125px;
+  }
+
+  .hero__pulse {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero__stethoscope {
+    display: none;
+  }
+}

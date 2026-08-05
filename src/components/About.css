@@ -1,0 +1,385 @@
+/* ==========================================================================
+   ABOUT
+   --------------------------------------------------------------------------
+   LEFT  : label + heading + paragraphs + highlights + signature + CTA + stats
+   RIGHT : big square photo card with rotating dashed frame, floating badge,
+           heartbeat accent, and a floating qualification chip
+   ========================================================================== */
+
+.about {
+  padding: 5.5rem 0;
+  background-color: var(--color-bg);
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* =========================== LEFT column =========================== */
+
+/* Small uppercase label above the heading */
+.about__label {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-wine-soft);
+  color: var(--color-wine);
+  font-family: var(--font-nav);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.3rem;
+}
+
+.about__title {
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  line-height: 1.2;
+  margin-bottom: 1.4rem;
+}
+
+.about__title-accent {
+  color: var(--color-wine);
+  font-style: italic;
+  position: relative;
+}
+
+/* Hand-drawn underline under the italic accent */
+.about__title-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C30 2 60 7 118 3' stroke='%237a2e39' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+  opacity: 0.35;
+}
+
+.about__lead {
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.about__lead strong {
+  color: var(--color-wine);
+}
+
+.about__text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  margin-bottom: 1.6rem;
+}
+
+/* Checkmarked highlight bullets */
+.about__highlights {
+  list-style: none;
+  margin-bottom: 2rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.about__highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.about__highlights svg {
+  flex: 0 0 auto;
+  color: var(--color-wine);
+}
+
+/* Signature + CTA sitting side by side */
+.about__sign-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.2rem;
+}
+
+.about__sign {
+  display: flex;
+  flex-direction: column;
+}
+
+.about__sign-script {
+  font-family: var(--font-script);
+  font-size: 2.3rem;
+  color: var(--color-wine);
+  line-height: 1.1;
+}
+
+.about__sign-role {
+  font-family: var(--font-nav);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ---- Quick stats strip ---- */
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about__stat + .about__stat {
+  border-left: 1px solid var(--color-border);
+}
+
+.about__stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--color-wine);
+  line-height: 1.1;
+}
+
+.about__stat-label {
+  font-family: var(--font-nav);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ========================== RIGHT column ========================== */
+
+.about__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+/* Rotating dashed frame behind the square card */
+.about__frame {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--color-wine-soft);
+  border-radius: 28px;
+  animation: spin 36s linear infinite;
+}
+
+/* The big square card holding the nurse photo */
+.about__card {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--color-wine), var(--color-wine-dark));
+  border: 6px solid var(--color-surface);
+  box-shadow: 0 30px 60px rgba(92, 31, 39, 0.35);
+  z-index: 2;
+}
+
+.about__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholder shown until a photo is added */
+.about__card-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-nav);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Animated heartbeat line pinned to the bottom edge of the card */
+.about__heartbeat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  padding: 0 1.4rem;
+  background: linear-gradient(
+    to top,
+    rgba(92, 31, 39, 0.55),
+    rgba(92, 31, 39, 0) 100%
+  );
+}
+
+.about__heartbeat svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: beat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleY(1.18);
+    opacity: 1;
+  }
+}
+
+/* Floating badge pinned to a card corner */
+.about__badge {
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  font-family: var(--font-nav);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  z-index: 3;
+  animation: float 4s ease-in-out infinite;
+}
+
+.about__badge-cross {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-wine);
+  color: #ffffff;
+}
+
+/* Floating qualification chip on the bottom-left */
+.about__chip {
+  position: absolute;
+  bottom: 4%;
+  left: 0;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  font-family: var(--font-nav);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-wine);
+  white-space: nowrap;
+  z-index: 3;
+  animation: float 4s ease-in-out infinite;
+  animation-delay: 1.4s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   --------------------------------------------------------------------------
+   Desktop : two columns, photo on the right
+   Tablet  : stack columns, photo on top
+   Mobile  : stats go 2-up
+   ========================================================================== */
+@media (max-width: 900px) {
+  .about {
+    padding-top: 3.5rem;
+  }
+
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about__content {
+    text-align: center;
+  }
+
+  .about__highlights {
+    justify-items: start;
+    max-width: max-content;
+    margin-inline: auto;
+  }
+
+  .about__sign-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .about__stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+
+  .about__stat:nth-child(3) {
+    border-left: none;
+  }
+
+  .about__frame {
+    border-radius: 20px;
+  }
+
+  .about__card {
+    border-radius: 20px;
+  }
+}
