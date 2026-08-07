@@ -10,17 +10,17 @@ const ABOUT_PHOTO = ''
 
 /** Four quick stats under the story text. */
 const STATS = [
-  { value: '5+', label: 'Years Experience' },
-  { value: '800+', label: 'Patients Cared For' },
+  { value: '5', label: 'Years of Training' },
+  { value: '3', label: 'Leadership Roles' },
   { value: '3', label: 'Certifications' },
   { value: '100%', label: 'Commitment' },
 ]
 
 /** Small points that go between the paragraphs and the signature. */
 const HIGHLIGHTS = [
-  'Specializes in compassionate, patient-first care',
-  'Calm and steady in every emergency',
-  'Believes every patient deserves to feel safe',
+  'Evidence-based, patient-centred care',
+  'BLS-trained and calm in every emergency',
+  'Community health education & outreach',
 ]
 
 /* Small "+" placeholder shown until a real image is supplied */
@@ -61,17 +61,18 @@ function About() {
           </h2>
 
           <p className="about__lead">
-            My name is <strong>Nurse Morakinyo</strong>, a registered nurse
-            dedicated to blending skilled, precise care with genuine warmth.
-            From the first hello to the final checkup, I treat every patient
-            like family — because that is how healthcare should feel.
+            My name is <strong>John Anuoluwapo Morakinyo</strong>, a graduate
+            nurse from LAUTECH&apos;s Department of Nursing Science. I blend
+            skilled, evidence-based care with genuine warmth — from the first
+            hello to the final checkup, I treat every patient like family.
           </p>
 
           <p className="about__text">
-            Over the years I have stood beside people in their most vulnerable
-            moments: calm in emergencies, patient in recovery, and always
-            present. For me, nursing is more than a job — it is a calling to
-            help people live with purpose and dignity.
+            My experience spans clinical practice, community health outreach,
+            health education and research. I have stood beside people in their
+            most vulnerable moments — calm in emergencies, patient in recovery,
+            and always present. For me, nursing is more than a job; it is a
+            calling to help people live with purpose and dignity.
           </p>
 
           <ul className="about__highlights">
@@ -98,7 +99,7 @@ function About() {
           <div className="about__sign-row">
             <div className="about__sign">
               <span className="about__sign-script">Morakinyo</span>
-              <span className="about__sign-role">Registered Nurse</span>
+              <span className="about__sign-role">Graduate Nurse · LAUTECH</span>
             </div>
             <a href="#contact" className="btn btn--wine">
               Let&apos;s Work Together
@@ -151,7 +152,7 @@ function About() {
           </span>
 
           {/* Floating year chip */}
-          <span className="about__chip">RN · BSc Nursing</span>
+          <span className="about__chip">B.N.Sc. Nursing · LAUTECH</span>
         </div>
       </div>
     </section>

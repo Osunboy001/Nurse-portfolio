@@ -1,0 +1,386 @@
+/* ==========================================================================
+   CONTACT
+   --------------------------------------------------------------------------
+   LEFT  : label + heading + intro + quick-contact rows + availability note
+   RIGHT : raised form card (name, email, subject, message) that sends via
+           FormSubmit, with sending / success / error states
+   ========================================================================== */
+
+.contact {
+  padding: 5.5rem 0 7rem;
+  background: linear-gradient(180deg, var(--color-bg), var(--color-wine-soft));
+}
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* ====================== LEFT: INFO ====================== */
+
+/* Small uppercase label above the heading */
+.contact__label {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-wine-soft);
+  color: var(--color-wine);
+  font-family: var(--font-nav);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.3rem;
+}
+
+.contact__title {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+}
+
+.contact__title-accent {
+  color: var(--color-wine);
+  font-style: italic;
+  position: relative;
+}
+
+/* Hand-drawn underline under the italic accent (matches About) */
+.contact__title-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C30 2 60 7 118 3' stroke='%237a2e39' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+  opacity: 0.35;
+}
+
+.contact__lead {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  max-width: 460px;
+  margin-bottom: 2rem;
+}
+
+/* ---- Quick-contact rows ---- */
+.contact__details {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.contact__detail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 380px;
+}
+
+.contact__detail-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background-color: var(--color-wine-soft);
+  color: var(--color-wine);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.contact__detail:hover .contact__detail-icon {
+  background-color: var(--color-wine);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.contact__detail-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact__detail-label {
+  font-family: var(--font-nav);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.contact__detail-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.contact__detail:hover .contact__detail-value {
+  color: var(--color-wine);
+}
+
+/* ---- Availability note ---- */
+.contact__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  font-family: var(--font-nav);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.contact__note-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #2e9e5b;
+  box-shadow: 0 0 0 4px rgba(46, 158, 91, 0.18);
+  animation: blink 2s ease-in-out infinite;
+}
+
+/* ====================== RIGHT: FORM ====================== */
+
+.contact__panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 2.4rem;
+}
+
+.contact__form-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.6rem;
+}
+
+/* Notice banner for a failed send */
+.contact__error {
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid rgba(190, 46, 46, 0.35);
+  border-radius: 12px;
+  background-color: rgba(190, 46, 46, 0.08);
+  color: var(--color-text);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.contact__error a {
+  text-decoration: underline;
+}
+
+.contact__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contact__field--full {
+  grid-column: 1 / -1;
+}
+
+.contact__field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.contact__field label {
+  font-family: var(--font-nav);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+/* Live character counter under the message label */
+.contact__counter {
+  font-family: var(--font-nav);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* Wrapper that holds the leading icon + control */
+.contact__input {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact__input:focus-within {
+  border-color: var(--color-wine);
+  box-shadow: 0 0 0 4px var(--color-wine-soft);
+  color: var(--color-wine);
+}
+
+.contact__input input,
+.contact__input textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.contact__input textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.contact__input--area {
+  align-items: flex-start;
+}
+
+.contact__input input::placeholder,
+.contact__input textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.contact__submit {
+  width: 100%;
+  margin-top: 1.6rem;
+}
+
+.contact__submit:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+}
+
+.contact__submit svg {
+  flex: 0 0 auto;
+}
+
+/* Tiny spinner while "sending" */
+.contact__spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ====================== SUCCESS STATE ====================== */
+
+.contact__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 0.5rem;
+}
+
+.contact__success-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--color-wine-soft);
+  color: var(--color-wine);
+  margin-bottom: 1.2rem;
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.contact__success-title {
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.contact__success-text {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 340px;
+  margin-bottom: 1.6rem;
+}
+
+/* ========================= ANIMATIONS ========================= */
+
+@keyframes blink {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 158, 91, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(46, 158, 91, 0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   --------------------------------------------------------------------------
+   Desktop : two columns, info on the left
+   Tablet  : stack columns, info on top
+   Mobile  : form goes single column
+   ========================================================================== */
+@media (max-width: 900px) {
+  .contact {
+    padding: 3.5rem 0 5.5rem;
+  }
+
+  .contact__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .contact__lead {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__panel {
+    padding: 1.6rem;
+    border-radius: 20px;
+  }
+}

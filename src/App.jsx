@@ -1,7 +1,9 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
+import Credentials from './components/Credentials'
 import Service from './components/Service'
+import Contact from './components/Contact'
 import { useTheme } from './hooks/useTheme'
 
 /**
@@ -19,7 +21,9 @@ function App() {
       <main>
         <Hero />
         <About />
+        <Credentials />
         <Service />
+        <Contact />
       </main>
     </>
   )

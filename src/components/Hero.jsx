@@ -139,8 +139,8 @@ function Hero() {
 
           {/* Buttons — side by side */}
           <div className="hero__actions">
-            <a href="#portfolio" className="btn btn--wine">
-              View Portfolio
+            <a href="#credentials" className="btn btn--wine">
+              View Credentials
             </a>
             <a href="#contact" className="btn btn--outline">
               Contact Me
@@ -221,10 +221,10 @@ function Hero() {
 
             {/* Floating credential chips around the emblem */}
             <span className="hero__chip" data-index="0" aria-hidden="true">
-              Certified RN
+              Graduate Nurse
             </span>
             <span className="hero__chip" data-index="1" aria-hidden="true">
-              5+ Years
+              BLS Certified
             </span>
           </div>
 

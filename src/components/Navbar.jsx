@@ -5,7 +5,7 @@ import './Navbar.css'
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Credentials', href: '#credentials' },
   { label: 'Service', href: '#service' },
   { label: 'Contact', href: '#contact' },
 ]
