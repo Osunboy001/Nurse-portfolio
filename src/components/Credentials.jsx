@@ -1,7 +1,14 @@
 import './Credentials.css'
+import skill from '../asset/skills.jpg';
+
+import myImage1 from '../asset/cer1.jpg';
+import myImage2 from '../asset/cer2.jpg';
+import myImage3 from '../asset/cer3.jpg';
+
+import myImage4 from '../asset/cer4.jpg';
 
 /* ==========================================================================
-   CONFIG — all content comes from the resume. Edit freely.
+   CONFIG: all content comes from the resume. Edit freely.
    ========================================================================== */
 
 /** School history, newest first. Drop your photos in src/assets and paste the paths. */
@@ -10,22 +17,22 @@ const EDUCATION = [
     period: '2021 – 2026',
     school: 'LAUTECH, Ogbomoso',
     title: 'Bachelor of Nursing Science (B.N.Sc.)',
-    text: 'Graduate of the Department of Nursing Science, trained in clinical practice, community health, research and evidence-based, patient-centred care.',
-    image: '',
+    text: 'Graduate of the Department of Nursing Science, trained in clinical practice, community health, research and evidence based, patient-centred care.',
+    image: myImage1,
   },
   {
     period: '2015 – 2021',
     school: 'Hope Model College',
     title: 'SSCE Certificate',
     text: '',
-    image: '',
+    image: myImage4,
   },
   {
     period: '2010 – 2015',
     school: 'Oluwadamilola Primary School',
     title: 'Primary School Leaving Certificate',
     text: '',
-    image: '',
+    image: myImage3,
   },
 ]
 
@@ -34,16 +41,16 @@ const CERTIFICATIONS = [
   {
     title: 'Basic Life Support (BLS)',
     date: 'August 2026',
-    text: 'Trained in life-saving interventions: CPR, airway management and emergency response for critically ill patients.',
+    text: 'Trained in life saving interventions: CPR, airway management and emergency response for critically ill patients.',
   },
   {
-    title: 'Certificate of Merit — Health Coordinator',
+    title: 'Certificate of Merit: Health Coordinator',
     date: 'July 2026',
     org: 'Nigerian Federation of Catholic Students (NFCS)',
     text: 'Recognized for dedicated service, leadership and contributions to student health and welfare.',
   },
   {
-    title: 'Certificate of Volunteering — Medical Team Member',
+    title: 'Certificate of Volunteering: Medical Team Member',
     date: 'July 2026',
     org: 'Society of Petroleum Engineers (SPE) Industry Week',
     text: 'Volunteered as a medical team member, contributing to the health and safety of participants.',
@@ -87,8 +94,8 @@ const SKILLS = [
   'Digital Communication',
 ]
 
-/** Photo for the Skills block — drop yours in src/assets and paste the path. */
-const SKILLS_PHOTO = ''
+/** Photo for the Skills block: drop yours in src/assets and paste the path. */
+const SKILLS_PHOTO = skill
 
 /* Small person silhouette shown in the empty photo slots */
 function PersonIcon() {
@@ -154,7 +161,7 @@ function Icon({ type }) {
 }
 
 /**
- * Credentials — Education, Certifications, Leadership & Skills.
+ * Credentials: Education, Certifications, Leadership & Skills.
  * The full "qualifications" block: a timeline for school history,
  * cards for certifications, a grid for leadership roles, and chips
  * for skills.
@@ -184,7 +191,7 @@ function Credentials() {
                 <li className="cred__timeline-item" key={item.title}>
                   <span className="cred__timeline-dot" aria-hidden="true"></span>
                   <div className="cred__edu">
-                    {/* Photo slot — shows your image or an "add photo" placeholder */}
+                    {/* Photo slot: shows your image or an "add photo" placeholder */}
                     <div className="cred__edu-head">
                       {item.image ? (
                         <img
@@ -262,7 +269,7 @@ function Credentials() {
         <div className="cred__block">
           <h3 className="cred__block-title">Skills</h3>
           <div className="cred__skills-row">
-            {/* Photo slot — drop your own image in src/assets and paste the path */}
+            {/* Photo slot: drop your own image in src/assets and paste the path */}
             <div className="cred__skills-media">
               {SKILLS_PHOTO ? (
                 <img src={SKILLS_PHOTO} alt="John Anuoluwapo Morakinyo" />

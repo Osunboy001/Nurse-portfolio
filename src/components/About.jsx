@@ -1,12 +1,13 @@
 import './About.css'
+import about from '../asset/nurse1.jpg';
 
 /* ==========================================================================
-   CONFIG — drop the nurse photo in src/assets and paste the path below.
+   CONFIG: drop the nurse photo in src/assets and paste the path below.
    Leave it as '' to keep the clean "add image" placeholder.
    ========================================================================== */
 
 /** Square nurse photo shown in the big card on the right. */
-const ABOUT_PHOTO = ''
+const ABOUT_PHOTO = about
 
 /** Four quick stats under the story text. */
 const STATS = [
@@ -63,14 +64,14 @@ function About() {
           <p className="about__lead">
             My name is <strong>John Anuoluwapo Morakinyo</strong>, a graduate
             nurse from LAUTECH&apos;s Department of Nursing Science. I blend
-            skilled, evidence-based care with genuine warmth — from the first
+            skilled, evidence-based care with genuine warmth. From the first
             hello to the final checkup, I treat every patient like family.
           </p>
 
           <p className="about__text">
             My experience spans clinical practice, community health outreach,
             health education and research. I have stood beside people in their
-            most vulnerable moments — calm in emergencies, patient in recovery,
+            most vulnerable moments, calm in emergencies, patient in recovery,
             and always present. For me, nursing is more than a job; it is a
             calling to help people live with purpose and dignity.
           </p>

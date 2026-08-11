@@ -4,26 +4,23 @@ import About from './components/About'
 import Credentials from './components/Credentials'
 import Service from './components/Service'
 import Contact from './components/Contact'
-import { useTheme } from './hooks/useTheme'
+import WhatsAppButton from "./components/WhatsAppButton";
+import { useTheme } from './hooks/useTheme.js'
 
-/**
- * App — top-level layout.
- *
- * Owns the light/dark theme state and passes it down to the Navbar
- * so the toggle can live right in the header.
- */
 function App() {
   const { theme, toggleTheme } = useTheme()
 
   return (
     <>
       <Navbar theme={theme} toggleTheme={toggleTheme} />
+
       <main>
         <Hero />
         <About />
         <Credentials />
         <Service />
         <Contact />
+        <WhatsAppButton />
       </main>
     </>
   )
